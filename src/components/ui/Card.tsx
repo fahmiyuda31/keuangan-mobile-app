@@ -45,6 +45,7 @@ const styles = StyleSheet.create({
     marginVertical: 8,
     marginHorizontal: 16,
     borderWidth: 1,
+    overflow: 'hidden',
   },
   title: {
     fontSize: 15,

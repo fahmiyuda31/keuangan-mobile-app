@@ -12,7 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { PieChart, BarChart } from 'react-native-chart-kit';
+import { PieChart } from 'react-native-chart-kit';
 import { useTransactionStore, useCategoryStore, useBudgetStore } from '@/store';
 import { Card, Button } from '@/components/ui';
 import { useTheme, Theme } from '@/hooks/use-theme';
@@ -20,10 +20,11 @@ import { useT } from '@/i18n';
 import { expenseByCategory, periodTotals } from '@/utils/aggregate';
 import { getPeriodRange, PeriodKey } from '@/utils';
 import AddTransactionModal from '@/components/AddTransactionModal';
+import TrendComparisonChart from '@/components/TrendComparisonChart';
 
 const PERIOD_OPTIONS: { key: PeriodKey; label: string; buckets: number }[] = [
   { key: 'day', label: 'daily', buckets: 7 },
-  { key: 'week', label: 'weekly', buckets: 8 },
+  { key: 'week', label: 'weekly', buckets: 6 },
   { key: 'month', label: 'monthly', buckets: 6 },
   { key: 'year', label: 'yearly', buckets: 5 },
 ];
@@ -39,6 +40,9 @@ export default function DashboardScreen() {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [showAddModal, setShowAddModal] = useState(false);
+  const [chartParentWidth, setChartParentWidth] = useState(() =>
+    Math.max(Dimensions.get('window').width - 68, 260)
+  );
 
   const rangeTransactions = useMemo(() => {
     const { start, end } = getPeriodRange(period, selectedDate);
@@ -94,14 +98,6 @@ export default function DashboardScreen() {
     return { max, incomePct, expensePct, expenseOfIncome };
   }, [summary]);
 
-  const barLabels = trendData.map((b) => b.label);
-  const barDataset = {
-    labels: barLabels,
-    datasets: [
-      { data: trendData.map((b) => b.income), color: () => colors.success },
-      { data: trendData.map((b) => b.expense), color: () => colors.danger },
-    ],
-  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -193,7 +189,7 @@ export default function DashboardScreen() {
           </View>
         </LinearGradient>
 
-        <Card title={`${t('incomeVsExpense')} — ${t(activePeriod.label)}`} style={styles.statsCard}>
+        <Card title={`${t('incomeVsExpense')} : ${t(activePeriod.label)}`} style={styles.statsCard}>
           <View style={styles.compareItem}>
             <View style={styles.compareLabelRow}>
               <Text style={styles.summaryLabel}>{t('income')}</Text>
@@ -253,40 +249,35 @@ export default function DashboardScreen() {
         </Card>
 
         {chartData.length > 0 && (
-          <Card title={`${t('totalExpense')} — ${t(activePeriod.label)}`} style={styles.statsCard}>
-            <PieChart
-              data={chartData}
-              width={Dimensions.get('window').width - 32}
-              height={200}
-              accessor="population"
-              backgroundColor="transparent"
-              paddingLeft="0"
-              chartConfig={{
-                color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
-                labelColor: () => colors.text,
+          <Card title={`${t('totalExpense')} : ${t(activePeriod.label)}`} style={styles.statsCard}>
+            <View
+              style={styles.chartContainer}
+              onLayout={(e) => {
+                const w = Math.floor(e.nativeEvent.layout.width);
+                if (w > 0 && Math.abs(w - chartParentWidth) > 1) {
+                  setChartParentWidth(w);
+                }
               }}
-            />
+            >
+              <PieChart
+                data={chartData}
+                width={chartParentWidth}
+                height={200}
+                accessor="population"
+                backgroundColor="transparent"
+                paddingLeft="0"
+                chartConfig={{
+                  color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+                  labelColor: () => colors.text,
+                }}
+              />
+            </View>
           </Card>
         )}
 
         {trendData.length > 0 && (
-          <Card title={t('trend')} style={styles.statsCard}>
-            <BarChart
-              data={barDataset}
-              width={Dimensions.get('window').width - 32}
-              height={220}
-              fromZero
-              yAxisLabel="Rp "
-              yAxisSuffix="k"
-              chartConfig={{
-                backgroundGradientFrom: colors.card,
-                backgroundGradientTo: colors.card,
-                decimalPlaces: 0,
-                color: () => colors.primary,
-                labelColor: () => colors.textSecondary,
-                propsForLabels: { fontSize: 10 },
-              }}
-            />
+          <Card style={styles.statsCard}>
+            <TrendComparisonChart data={trendData} />
           </Card>
         )}
 
@@ -554,5 +545,11 @@ const createStyles = (colors: Theme) =>
     },
     emptyButton: {
       marginTop: 8,
+    },
+    chartContainer: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: '100%',
+      overflow: 'hidden',
     },
   });
