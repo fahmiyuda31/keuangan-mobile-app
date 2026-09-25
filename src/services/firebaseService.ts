@@ -8,7 +8,11 @@ import {
   onAuthStateChanged,
   Auth,
   User,
+  GoogleAuthProvider,
+  signInWithCredential,
 } from '@firebase/auth';
+import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
+import { Platform } from 'react-native';
 import {
   getFirestore,
   Firestore,
@@ -32,7 +36,7 @@ import {
   docToBudget,
 } from '@/utils/firebaseSync';
 
-import { getFirebaseConfig } from '@/services/envService';
+import { getFirebaseConfig, getGoogleWebClientId } from '@/services/envService';
 
 const FIREBASE_CONFIG = getFirebaseConfig();
 
@@ -97,7 +101,57 @@ export async function signIn(email: string, password: string): Promise<void> {
   await signInWithEmailAndPassword(getAuthInstance(), email, password);
 }
 
+let isGoogleSigninConfigured = false;
+
+export function configureGoogleSignIn(): void {
+  if (isGoogleSigninConfigured) return;
+  const webClientId = getGoogleWebClientId();
+  GoogleSignin.configure({
+    webClientId: webClientId || undefined,
+    offlineAccess: false,
+  });
+  isGoogleSigninConfigured = true;
+}
+
+export async function signInWithGoogle(): Promise<User | null> {
+  if (Platform.OS === 'web') {
+    throw new Error('WEB_UNSUPPORTED');
+  }
+
+  const webClientId = getGoogleWebClientId();
+  if (!webClientId) {
+    throw new Error('CONFIG_MISSING');
+  }
+
+  configureGoogleSignIn();
+
+  await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+  const response = await GoogleSignin.signIn();
+
+  if (response.type === 'cancelled') {
+    return null;
+  }
+
+  const idToken = response.data.idToken;
+  if (!idToken) {
+    throw new Error('TOKEN_MISSING');
+  }
+
+  const credential = GoogleAuthProvider.credential(idToken);
+  const userCredential = await signInWithCredential(getAuthInstance(), credential);
+  return userCredential.user;
+}
+
+export { statusCodes as googleStatusCodes };
+
 export async function signOut(): Promise<void> {
+  try {
+    if (Platform.OS !== 'web') {
+      await GoogleSignin.signOut();
+    }
+  } catch {
+    // Ignore error if not signed in with Google
+  }
   await firebaseSignOut(getAuthInstance());
 }
 

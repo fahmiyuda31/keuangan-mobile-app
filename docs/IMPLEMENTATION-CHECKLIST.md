@@ -48,7 +48,7 @@
 - [x] Export CSV + PDF (`src/services/exportService.ts`, expo-file-system + expo-print + expo-sharing)
 - [x] OCR foto: expo-camera + expo-image-picker di AddTransactionModal
 - [x] Cloud Backup (Firebase): `src/services/firebaseService.ts` (JS SDK v12, auth email/password via async-storage, backup/restore ke koleksi `users/{uid}/{transactions,categories,budgets}`, merge LWW by `updatedAt`; serialization/merge di `src/utils/firebaseSync.ts`), Settings kartu "Cloud Backup"
-- [x] Login gate: `src/screens/AuthScreen.tsx` (email/password) tampil sebelum app di `app/index.tsx`; sesi persist async-storage; di-skip kalau Firebase belum dikonfigurasi / web
+- [x] Login gate & Google sign-in: `src/screens/AuthScreen.tsx` (email/password & Google Sign-In via `@react-native-google-signin/google-signin` + Firebase `signInWithCredential`) tampil sebelum app di `app/index.tsx`; sesi persist async-storage; di-skip kalau Firebase belum dikonfigurasi / web
 
 ### Build / Tooling
 - [x] `npm run prebuild` (`expo prebuild --clean`) — required because expo-sqlite/expo-secure-store are native modules; Expo Go will NOT work
@@ -62,7 +62,6 @@
 - Auto-sync realtime / background sync (Firebase manual backup/restore saja; Firestore offline persistence web-only, RN JS SDK memory cache)
 - Voice input / voice memo (no expo-av)
 - Database encryption (expo-sqlite tak dukung SQLCipher di managed workflow)
-- Google sign-in (butuh native `@react-native-google-signin`, prebuild ulang)
 
 ---
 

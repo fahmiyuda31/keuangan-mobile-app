@@ -64,9 +64,11 @@ export default function SettingsScreen() {
   const [showImportModal, setShowImportModal] = useState(false);
   const [backupBusy, setBackupBusy] = useState(false);
   const [restoreBusy, setRestoreBusy] = useState(false);
-  const [currentUser, setCurrentUser] = useState<{ uid: string; email: string | null } | null>(
-    null
-  );
+  const [currentUser, setCurrentUser] = useState<{
+    uid: string;
+    email: string | null;
+    displayName?: string | null;
+  } | null>(null);
 
   const {
     status: modelStatus,
@@ -86,9 +88,20 @@ export default function SettingsScreen() {
     getGeminiKey().then((key) => setApiKey(key || ''));
     getGeminiModel().then(setModel);
     if (Platform.OS === 'web' || !isFirebaseConfigured()) return;
-    setCurrentUser(getCurrentUser());
+    const initialUser = getCurrentUser();
+    setCurrentUser(
+      initialUser
+        ? {
+            uid: initialUser.uid,
+            email: initialUser.email,
+            displayName: initialUser.displayName,
+          }
+        : null
+    );
     const unsubscribe = subscribeToAuth((user) => {
-      setCurrentUser(user ? { uid: user.uid, email: user.email } : null);
+      setCurrentUser(
+        user ? { uid: user.uid, email: user.email, displayName: user.displayName } : null
+      );
     });
     return unsubscribe;
   }, []);
@@ -520,7 +533,12 @@ export default function SettingsScreen() {
             {currentUser ? (
               <>
                 <Text style={styles.sectionHint}>
-                  {t('loggedInAs').replace('{email}', currentUser.email ?? '')}
+                  {t('loggedInAs').replace(
+                    '{email}',
+                    currentUser.displayName
+                      ? `${currentUser.displayName} (${currentUser.email ?? ''})`
+                      : (currentUser.email ?? '')
+                  )}
                 </Text>
                 <Button
                   title={backupBusy ? t('backupBusy') : t('backupToCloud')}

@@ -26,3 +26,7 @@ export function getFirebaseConfig() {
 export function getGeminiApiKey(): string | undefined {
   return getEnv('EXPO_PUBLIC_GEMINI_API_KEY');
 }
+
+export function getGoogleWebClientId(): string | undefined {
+  return getEnv('EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID');
+}
