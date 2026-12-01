@@ -477,7 +477,7 @@ Konfigurasi disimpan dalam file `.env` di root proyek. Karena menggunakan Expo, 
 
 ## 10. Ringkasan Status Rilis & Rencana Lanjutan
 
-- **Status Versi Saat Ini**: `v1.0.0`
+- **Status Versi Saat Ini**: `v1.1.0`
 - **Fitur Selesai**:
   - [x] Basis Data Lokal SQLite & State Management Zustand write-through
   - [x] Dashboard Interaktif (KPI, Grafik Batang, Grafik Lingkaran, Filter Tanggal)

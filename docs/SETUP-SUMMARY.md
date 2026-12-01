@@ -9,7 +9,7 @@
 ## What is implemented
 
 ### 1. Project
-- Expo SDK 54 (RN 0.81, React 19.1), TypeScript strict
+- Expo SDK 57 (RN 0.86, React 19.2), TypeScript strict
 - Entry: `app/index.tsx` via `expo-router/entry` (expo-router is only the entry; routing is manual React Navigation)
 
 ### 2. Database (SQLite, not Realm)

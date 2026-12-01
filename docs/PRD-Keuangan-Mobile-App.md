@@ -4,7 +4,7 @@
 **Document Version:** 2.0
 **Date Updated:** 2026-09-18
 **Status:** Active — reflects current implementation
-**Platform:** iOS & Android (Expo SDK 54, React Native)
+**Platform:** iOS & Android (Expo SDK 57, React Native 0.86)
 **Reference:** `README.md` for architecture; `IMPLEMENTATION-CHECKLIST.md` for status.
 
 ---

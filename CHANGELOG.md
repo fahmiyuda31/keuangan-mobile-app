@@ -50,7 +50,7 @@ the repository), so this entry covers everything shipped up to this release.
 ### Documentation
 
 - Linked README to the `docs/` folder.
-- Synced the implementation checklist and PRD with the shipped code.
+- Updated version and SDK references in `README.md` and `docs/` to 1.1.0 / Expo SDK 57.
 - Added `AGENTS.md` project guidance and `anti-slop/` audit notes.
 
 ## [1.0.0]
