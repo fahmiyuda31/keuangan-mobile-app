@@ -36,6 +36,9 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+# build/lint logs
+*-output.txt
+
 example
 
 # generated native folders
