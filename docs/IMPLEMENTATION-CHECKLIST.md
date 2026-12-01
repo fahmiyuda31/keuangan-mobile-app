@@ -2,7 +2,7 @@
 ## Keuangan Mobile App - Current State
 
 **Project**: Keuangan Mobile App
-**Architecture**: Expo SDK 54 + React Native 0.81 + TypeScript, offline-first, SQLite
+**Architecture**: Expo SDK 57 + React Native 0.86 + TypeScript, offline-first, SQLite
 **Date**: 2026-09-18
 **Reference**: `README.md` is the source of truth. This checklist reflects what is actually implemented.
 
@@ -11,7 +11,7 @@
 ## Implemented
 
 ### Foundation
-- [x] Expo SDK 54 project (`expo ~54.0.0`, RN 0.81, React 19.1)
+- [x] Expo SDK 57 project (`expo ~57.0.0`, RN 0.86, React 19.2)
 - [x] TypeScript strict + path aliases (`@/*` -> `src/*`)
 - [x] ESLint flat config (`eslint.config.js`, typescript-eslint + prettier), Prettier, `type-check`
 - [x] Navigation: manual React Navigation — root stack + 5-tab bottom navigator

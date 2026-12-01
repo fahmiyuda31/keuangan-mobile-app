@@ -1,6 +1,6 @@
 # Keuangan Mobile App
 
-A mobile personal finance app built with React Native and Expo SDK 54. Track expenses, manage categories, set budgets, and maintain control over your personal finances with ease.
+A mobile personal finance app built with React Native and Expo SDK 57. Track expenses, manage categories, set budgets, and maintain control over your personal finances with ease.
 
 ## Features (MVP Phase 1)
 
@@ -42,7 +42,7 @@ keuangan-mobile-app/
 
 ## Tech Stack
 
-- **Framework**: React Native + Expo SDK 54 (RN 0.81, React 19.1)
+- **Framework**: React Native + Expo SDK 57 (RN 0.86, React 19.2)
 - **Language**: TypeScript
 - **State Management**: Zustand
 - **Database**: expo-sqlite (local, offline-first)
@@ -54,7 +54,7 @@ keuangan-mobile-app/
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22 (see `engines` in `package.json`)
 - Android: Android Studio + SDK (native modules need a dev build)
 - iOS: Xcode + CocoaPods
 
@@ -188,9 +188,9 @@ tersedia di direktori [`docs/`](docs/):
 Dokumentasi dipelihara agar sesuai dengan kode pada branch `main`. Jika terdapat
 perbedaan, jadikan source code sebagai sumber kebenaran terakhir.
 
-- [Expo SDK 54 Docs](https://docs.expo.dev/versions/v54.0.0/)
-- [expo-sqlite](https://docs.expo.dev/versions/v54.0.0/sdk/sqlite/)
-- [expo-secure-store](https://docs.expo.dev/versions/v54.0.0/sdk/securestore/)
+- [Expo SDK 57 Docs](https://docs.expo.dev/versions/v57.0.0/)
+- [expo-sqlite](https://docs.expo.dev/versions/v57.0.0/sdk/sqlite/)
+- [expo-secure-store](https://docs.expo.dev/versions/v57.0.0/sdk/securestore/)
 - [React Navigation](https://reactnavigation.org/)
 - [Zustand](https://github.com/pmndrs/zustand)
 
@@ -221,5 +221,5 @@ perbedaan, jadikan source code sebagai sumber kebenaran terakhir.
 
 ---
 
-**Version**: 1.0.0
-**Last Updated**: 2026-09-18
+**Version**: 1.1.0
+**Last Updated**: 2026-11-30
