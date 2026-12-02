@@ -15,12 +15,18 @@ export function formatCurrency(
   currency: string = 'IDR',
   locale: string = 'id-ID'
 ): string {
-  return new Intl.NumberFormat(locale, {
+  const formatter = new Intl.NumberFormat(locale, {
     style: 'currency',
     currency,
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
-  }).format(value);
+  });
+
+  const formatted = formatter.format(Math.abs(value)).replace(/\u00a0/g, ' ');
+  if (value >= 0) return formatted;
+
+  const [, prefix, digits] = formatted.match(/^(\D*)(\d.*)$/) ?? [];
+  return digits ? `${prefix}-${digits}` : `-${formatted}`;
 }
 
 /**

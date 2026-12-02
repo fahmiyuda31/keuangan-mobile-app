@@ -360,11 +360,9 @@ export default function TransactionsScreen() {
     }
   };
 
-  const formatCurrency = (amount: number) =>
-    `Rp ${amount.toLocaleString('id-ID')}`;
+  const formatCurrency = (amount: number) => `Rp ${amount.toLocaleString('id-ID')}`;
 
-  const formatDate = (d: Date) =>
-    `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+  const formatDate = (d: Date) => `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
 
   const generateExportText = (format: 'table' | 'text' | 'json') => {
     const label = filterLabel();
@@ -502,13 +500,13 @@ export default function TransactionsScreen() {
         <View style={styles.totalItem}>
           <Text style={[styles.totalLabel, { color: colors.success }]}>{t('income')}</Text>
           <Text style={[styles.totalValue, { color: colors.success }]}>
-            + Rp {totals.income.toLocaleString('id-ID')}
+            Rp +{totals.income.toLocaleString('id-ID')}
           </Text>
         </View>
         <View style={styles.totalItem}>
           <Text style={[styles.totalLabel, { color: colors.danger }]}>{t('expense')}</Text>
           <Text style={[styles.totalValue, { color: colors.danger }]}>
-            - Rp {totals.expense.toLocaleString('id-ID')}
+            Rp -{totals.expense.toLocaleString('id-ID')}
           </Text>
         </View>
         <View style={styles.totalItem}>
@@ -519,7 +517,7 @@ export default function TransactionsScreen() {
               { color: totals.remaining >= 0 ? colors.success : colors.danger },
             ]}
           >
-            {totals.remaining >= 0 ? '+' : '-'} Rp{' '}
+            Rp {totals.remaining >= 0 ? '+' : '-'}
             {Math.abs(totals.remaining).toLocaleString('id-ID')}
           </Text>
         </View>
@@ -583,7 +581,8 @@ export default function TransactionsScreen() {
                 { color: item.type === 'income' ? colors.success : colors.danger },
               ]}
             >
-              {item.type === 'income' ? '+' : '-'} Rp {item.amount.toLocaleString()}
+              Rp {item.type === 'income' ? '+' : '-'}
+              {item.amount.toLocaleString()}
             </Text>
             {!selectMode && (
               <View style={styles.rowActions}>
@@ -754,34 +753,23 @@ export default function TransactionsScreen() {
           <View style={styles.modalContent}>
             <Text style={styles.modalTitle}>{t('exportFormat')}</Text>
 
-            <TouchableOpacity
-              style={styles.exportOption}
-              onPress={() => handleCopy('table')}
-            >
+            <TouchableOpacity style={styles.exportOption} onPress={() => handleCopy('table')}>
               <Text style={styles.exportOptionTitle}>{t('exportTable')}</Text>
               <Text style={styles.exportOptionDesc}>
                 Format tabel markdown, cocok untuk paste ke AI
               </Text>
             </TouchableOpacity>
 
-            <TouchableOpacity
-              style={styles.exportOption}
-              onPress={() => handleCopy('text')}
-            >
+            <TouchableOpacity style={styles.exportOption} onPress={() => handleCopy('text')}>
               <Text style={styles.exportOptionTitle}>{t('exportText')}</Text>
               <Text style={styles.exportOptionDesc}>
                 Format list terstruktur dengan bullet points
               </Text>
             </TouchableOpacity>
 
-            <TouchableOpacity
-              style={styles.exportOption}
-              onPress={() => handleCopy('json')}
-            >
+            <TouchableOpacity style={styles.exportOption} onPress={() => handleCopy('json')}>
               <Text style={styles.exportOptionTitle}>{t('exportJson')}</Text>
-              <Text style={styles.exportOptionDesc}>
-                Format JSON untuk AI yang lebih advanced
-              </Text>
+              <Text style={styles.exportOptionDesc}>Format JSON untuk AI yang lebih advanced</Text>
             </TouchableOpacity>
 
             <View style={styles.modalActions}>
