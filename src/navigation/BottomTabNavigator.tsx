@@ -43,7 +43,15 @@ export function BottomTabNavigator() {
         tabBarInactiveTintColor: colors.textMuted,
         tabBarLabelStyle: { fontSize: 11, fontWeight: '500', paddingBottom: 2 },
         tabBarItemStyle: { paddingVertical: 2 },
-        tabBarIcon: ({ focused, color, size }: { focused: boolean; color: string; size: number }) => {
+        tabBarIcon: ({
+          focused,
+          color,
+          size,
+        }: {
+          focused: boolean;
+          color: string;
+          size: number;
+        }) => {
           let iconName: keyof typeof Ionicons.glyphMap;
 
           switch (route.name) {

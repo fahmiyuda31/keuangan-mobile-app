@@ -98,7 +98,6 @@ export default function DashboardScreen() {
     return { max, incomePct, expensePct, expenseOfIncome };
   }, [summary]);
 
-
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -184,7 +183,7 @@ export default function DashboardScreen() {
             </View>
             <View style={styles.heroStat}>
               <Text style={styles.heroStatLabel}>{t('expense')}</Text>
-              <Text style={styles.heroStatValue}>- Rp {summary.totalExpense.toLocaleString()}</Text>
+              <Text style={styles.heroStatValue}>Rp -{summary.totalExpense.toLocaleString()}</Text>
             </View>
           </View>
         </LinearGradient>
@@ -299,7 +298,7 @@ export default function DashboardScreen() {
                     },
                   ]}
                 >
-                  {transaction.type === 'income' ? '+' : '-'} Rp{' '}
+                  Rp {transaction.type === 'income' ? '+' : '-'}
                   {transaction.amount.toLocaleString()}
                 </Text>
               </View>

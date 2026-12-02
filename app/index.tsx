@@ -54,9 +54,7 @@ export default function App() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         {showApp ? <RootNavigator /> : <AuthScreen />}
-        <StatusBar
-          style={resolvedTheme === 'dark' ? 'light' : 'dark'}
-        />
+        <StatusBar style={resolvedTheme === 'dark' ? 'light' : 'dark'} />
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
