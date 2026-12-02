@@ -98,7 +98,6 @@ export default function DashboardScreen() {
     return { max, incomePct, expensePct, expenseOfIncome };
   }, [summary]);
 
-
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>

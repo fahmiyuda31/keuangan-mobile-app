@@ -89,10 +89,7 @@ export default function TrendComparisonChart({ data }: TrendComparisonChartProps
         <View style={styles.detailHeader}>
           <Text style={[styles.detailPeriod, { color: colors.text }]}>{activeItem.label}</Text>
           <Text
-            style={[
-              styles.detailNet,
-              { color: netDiff >= 0 ? colors.success : colors.danger },
-            ]}
+            style={[styles.detailNet, { color: netDiff >= 0 ? colors.success : colors.danger }]}
           >
             {netDiff >= 0 ? 'Surplus ' : 'Defisit '}
             Rp {Math.abs(netDiff).toLocaleString('id-ID')}
@@ -126,13 +123,7 @@ export default function TrendComparisonChart({ data }: TrendComparisonChartProps
         <View style={styles.gridContainer}>
           <View style={[styles.gridLine, { borderColor: colors.border }]} />
           <View style={[styles.gridLine, { borderColor: colors.border }]} />
-          <View
-            style={[
-              styles.gridLine,
-              styles.gridLineBottom,
-              { borderColor: colors.border },
-            ]}
-          />
+          <View style={[styles.gridLine, styles.gridLineBottom, { borderColor: colors.border }]} />
         </View>
 
         {/* Bars Columns */}

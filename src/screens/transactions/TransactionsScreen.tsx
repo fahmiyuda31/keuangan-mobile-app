@@ -8,6 +8,7 @@ import {
   Alert,
   Modal,
   Platform,
+  RefreshControl,
 } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { Ionicons } from '@expo/vector-icons';
@@ -99,7 +100,7 @@ function WebDateInput({ value, onChange }: { value: Date; onChange: (d: Date) =>
 }
 
 export default function TransactionsScreen() {
-  const { transactions, removeTransaction, removeTransactions } = useTransactionStore();
+  const { transactions, removeTransaction, removeTransactions, loadFromDb } = useTransactionStore();
   const { categories } = useCategoryStore();
   const colors = useTheme();
   const t = useT();
@@ -111,6 +112,7 @@ export default function TransactionsScreen() {
   const [activeFilter, setActiveFilter] = useState<ActiveFilter>(null);
   const [showFilterModal, setShowFilterModal] = useState(false);
   const [showExportModal, setShowExportModal] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   const [draftMode, setDraftMode] = useState<DraftMode>('range');
   const [draftDay, setDraftDay] = useState(new Date());
@@ -181,6 +183,15 @@ export default function TransactionsScreen() {
     const savingsPercent = income > 0 ? Math.round(((income - expense) / income) * 100) : 0;
     return { income, expense, remaining, savingsPercent };
   }, [filtered]);
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    try {
+      await loadFromDb();
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   const openAdd = () => {
     setEditing(null);
@@ -360,11 +371,9 @@ export default function TransactionsScreen() {
     }
   };
 
-  const formatCurrency = (amount: number) =>
-    `Rp ${amount.toLocaleString('id-ID')}`;
+  const formatCurrency = (amount: number) => `Rp ${amount.toLocaleString('id-ID')}`;
 
-  const formatDate = (d: Date) =>
-    `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+  const formatDate = (d: Date) => `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
 
   const generateExportText = (format: 'table' | 'text' | 'json') => {
     const label = filterLabel();
@@ -559,6 +568,14 @@ export default function TransactionsScreen() {
         data={filtered}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.listContent}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+            tintColor={colors.primary}
+            colors={[colors.primary]}
+          />
+        }
         ListEmptyComponent={<Text style={styles.emptyText}>{t('emptyTransactions')}</Text>}
         renderItem={({ item }) => (
           <View style={styles.row}>
@@ -754,34 +771,23 @@ export default function TransactionsScreen() {
           <View style={styles.modalContent}>
             <Text style={styles.modalTitle}>{t('exportFormat')}</Text>
 
-            <TouchableOpacity
-              style={styles.exportOption}
-              onPress={() => handleCopy('table')}
-            >
+            <TouchableOpacity style={styles.exportOption} onPress={() => handleCopy('table')}>
               <Text style={styles.exportOptionTitle}>{t('exportTable')}</Text>
               <Text style={styles.exportOptionDesc}>
                 Format tabel markdown, cocok untuk paste ke AI
               </Text>
             </TouchableOpacity>
 
-            <TouchableOpacity
-              style={styles.exportOption}
-              onPress={() => handleCopy('text')}
-            >
+            <TouchableOpacity style={styles.exportOption} onPress={() => handleCopy('text')}>
               <Text style={styles.exportOptionTitle}>{t('exportText')}</Text>
               <Text style={styles.exportOptionDesc}>
                 Format list terstruktur dengan bullet points
               </Text>
             </TouchableOpacity>
 
-            <TouchableOpacity
-              style={styles.exportOption}
-              onPress={() => handleCopy('json')}
-            >
+            <TouchableOpacity style={styles.exportOption} onPress={() => handleCopy('json')}>
               <Text style={styles.exportOptionTitle}>{t('exportJson')}</Text>
-              <Text style={styles.exportOptionDesc}>
-                Format JSON untuk AI yang lebih advanced
-              </Text>
+              <Text style={styles.exportOptionDesc}>Format JSON untuk AI yang lebih advanced</Text>
             </TouchableOpacity>
 
             <View style={styles.modalActions}>
